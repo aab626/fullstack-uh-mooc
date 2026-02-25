@@ -1,0 +1,27 @@
+---
+config:
+  theme: redux-dark
+---
+sequenceDiagram
+    participant browser
+    participant server
+    
+    activate browser
+    Note right of browser: This happens after the diagram in 0.4 solution
+    Note right of browser: User writes a note labeled "hello" and clicks "Save"
+    Note right of browser: 1. redrawNotes() displays the new local notes array.
+    Note right of browser: 2. sendToServer():
+    deactivate browser
+
+    
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    Note left of server: payload: {content: "hello", date: "2026-02-25T02:55:59.790Z"}
+    Note left of server: Server stores new note
+    deactivate server
+
+    
+    server->>browser: 201 Created
+    activate browser
+    Note left of server: {message: "note created"}
+    deactivate browser

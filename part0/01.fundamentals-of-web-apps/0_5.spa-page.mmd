@@ -1,0 +1,36 @@
+---
+config:
+  theme: redux-dark
+---
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: User opens the SPA page
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    activate server
+    
+    server-->>browser: HTML Document
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    activate server
+
+    server-->>browser: main.css
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa.js
+
+    activate server
+    server-->>browser: spa.js
+    deactivate server
+
+    Note right of browser: Browser executes spa.js
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: [{ "content": "test", "date": "2026-02-25" }, ... ]
+    deactivate server
+
+    Note right of browser: Browser executes callback function to display notes

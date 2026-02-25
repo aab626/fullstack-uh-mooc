@@ -1,0 +1,42 @@
+---
+config:
+  theme: redux-dark
+---
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: User writes a note labeled "hello" and clicks "Save"
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note
+    activate server
+    Note right of browser: payload: note=hello
+    
+    server-->>browser: HTTP 302 Found (Redirect to /exampleapp/notes)
+    Note left of server: Redirects to: https://studies.cs.helsinki.fi/exampleapp/notes
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
+    activate server
+
+    server-->>browser: HTML document
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    activate server
+    server-->>browser: main.css
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.js
+    activate server
+    server-->>browser: main.js
+    deactivate server
+
+    Note right of browser: Browser executes JavaScript code that fetches JSON data
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: [{ "content": "test", "date": "2026-02-25" }, ... ]
+    deactivate server
+
+    Note right of browser: Browser executes callback function to show notes
