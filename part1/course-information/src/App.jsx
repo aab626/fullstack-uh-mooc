@@ -14,7 +14,7 @@ const Part = (props) => {
 const Content = (props) => {
   return (
     <div>
-      {props.courseParts.map(part => <Part name={part.name} exercises={part.exercises} />)}
+      {props.parts.map(part => <Part name={part.name} exercises={part.exercises} />)}
     </div>
   );
 };
@@ -22,15 +22,15 @@ const Content = (props) => {
 // Total exercises component
 const Total = (props) => {
   return (
-    <p>Number of exercises {props.n}</p>
+    <p>Number of exercises {props.parts.reduce((sum, part) => sum + part.exercises, 0)}</p>
   );
 }
 
 // Main App component
 const App = () => {
-  const course = 'Fundamentals of React'
+  const course = 'Half Stack application development'
 
-  const courseParts = [
+  const parts = [
     { name: 'Fundamentals of React', exercises: 10},
     { name: 'Using props to pass data', exercises: 7},
     { name: 'State of a component', exercises: 14}
@@ -39,8 +39,8 @@ const App = () => {
   return (
     <div>
       <Header course={course} />
-      <Content courseParts={courseParts} />
-      <Total n={courseParts.reduce((sum, part) => sum + part.exercises, 0)} />
+      <Content parts={parts} />
+      <Total parts={parts} />
     </div>
   )
 }
