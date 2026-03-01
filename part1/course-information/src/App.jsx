@@ -5,11 +5,16 @@ const Header = (props) => {
   );
 };
 
+// Course part component
+const Part = (props) => {
+  return <p>{props.name} {props.exercises}</p>
+}
+
 // Content component
 const Content = (props) => {
   return (
     <div>
-      {props.courseParts.map(part => <p>{part.name} {part.exercises}</p>)}
+      {props.courseParts.map(part => <Part name={part.name} exercises={part.exercises} />)}
     </div>
   );
 };
