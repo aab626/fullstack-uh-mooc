@@ -6,12 +6,23 @@ const Button = (props) => <button onClick={props.handleClick}>{props.text}</butt
 // Statistics line component
 const StatisticsLine = (props) => <p>{props.text}: {props.value}</p>;
 
+// Statistics row component (for table display)
+const StatisticsRow = (props) => {
+  return (
+    <tr>
+      <td>{props.text}</td>
+      <td>{props.value} %</td>
+    </tr>
+  );
+}
+
 // Main statistics component
 const Statistics = (props) => {
   const total = props.good + props.neutral + props.bad;
   const average = total === 0 ? 0 : (props.good - props.bad) / total;
   const positive = total === 0 ? 0 : (props.good / total) * 100;
 
+  // Do not display data if there is no feedback
   if (total === 0) { 
     return (
       <div>
@@ -24,14 +35,16 @@ const Statistics = (props) => {
   return (
     <div>
       <h2>Statistics</h2>
-      <div>
-        <StatisticsLine text="good" value={props.good} />
-        <StatisticsLine text="neutral" value={props.neutral} />
-        <StatisticsLine text="bad" value={props.bad} />
-        <StatisticsLine text="all" value={total} />
-        <StatisticsLine text="average" value={average} />
-        <StatisticsLine text="positive" value={positive} />
-      </div>
+      <table>
+        <tbody>
+          <StatisticsRow text="good" value={props.good} />
+          <StatisticsRow text="neutral" value={props.neutral} />
+          <StatisticsRow text="bad" value={props.bad} />
+          <StatisticsRow text="all" value={total} />
+          <StatisticsRow text="average" value={average} />
+          <StatisticsRow text="positive" value={positive} />
+        </tbody>
+      </table>
     </div>
   );
 };
