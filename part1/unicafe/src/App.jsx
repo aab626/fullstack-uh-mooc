@@ -3,27 +3,35 @@ import { useState } from 'react';
 // Custom button component
 const Button = (props) => <button onClick={props.handleClick}>{props.text}</button>;
 
-// Statistics component
+// Statistics line component
+const StatisticsLine = (props) => <p>{props.text}: {props.value}</p>;
+
+// Main statistics component
 const Statistics = (props) => {
   const total = props.good + props.neutral + props.bad;
   const average = total === 0 ? 0 : (props.good - props.bad) / total;
   const positive = total === 0 ? 0 : (props.good / total) * 100;
 
   if (total === 0) { 
-    return <p>Please give feedback first to see statistics!</p>;
+    return (
+      <div>
+        <h2>Statistics</h2>
+        <p>Please give feedback first to see statistics!</p>
+      </div>
+    );
   }
   
   return (
     <div>
       <h2>Statistics</h2>
-      <ul>
-        <li>good: {props.good}</li>
-        <li>neutral: {props.neutral}</li>
-        <li>bad: {props.bad}</li>
-        <li>total: {total}</li>
-        <li>average: {average}</li>
-        <li>positive: {positive}%</li>
-      </ul>
+      <div>
+        <StatisticsLine text="good" value={props.good} />
+        <StatisticsLine text="neutral" value={props.neutral} />
+        <StatisticsLine text="bad" value={props.bad} />
+        <StatisticsLine text="all" value={total} />
+        <StatisticsLine text="average" value={average} />
+        <StatisticsLine text="positive" value={positive} />
+      </div>
     </div>
   );
 };
@@ -47,7 +55,7 @@ const App = () => {
       
       <Statistics good={good} neutral={neutral} bad={bad} />
     </div>
-  )
-}
+  );
+};
 
 export default App;
