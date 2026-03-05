@@ -2,13 +2,17 @@ import { useState } from 'react';
 
 // Custom button component
 const Button = (props) => <button onClick={props.handleClick}>{props.text}</button>;
-
 // Main app component
 const App = () => {
   // save clicks of each button to its own state
   const [good, setGood] = useState(0);
   const [neutral, setNeutral] = useState(0);
   const [bad, setBad] = useState(0);
+
+  // not independent states => should not be states but calculated variables instead
+  const total = good + neutral + bad;
+  const average = total === 0 ? 0 : (good - bad) / total;
+  const positive = total === 0 ? 0 : (good / total) * 100;
 
   return (
     <div>
@@ -22,6 +26,9 @@ const App = () => {
         <li>good: {good}</li>
         <li>neutral: {neutral}</li>
         <li>bad: {bad}</li>
+        <li>total: {total}</li>
+        <li>average: {average}</li>
+        <li>positive: {positive}%</li>
       </ul>
     </div>
   )
