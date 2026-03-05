@@ -1,5 +1,19 @@
 import { useState } from 'react'
 
+// Most voted anecdote component
+const MostVotedAnecdote = (props) => {
+  const { anecdotes, votes } = props;
+  
+  // Find index of anecdote with most votes
+  const i = votes.indexOf(Math.max(...votes));
+  return (
+    <div>
+      <h2>Anecdote with most votes...</h2>
+      <p>{anecdotes[i]}</p>
+    </div>
+  );
+}
+
 // Main app component
 const App = () => {
   const anecdotes = [
@@ -34,7 +48,7 @@ const App = () => {
     const newVotes = [...voteCount];
     newVotes[selected] += 1;
     setVoteCount(newVotes);
-  }
+  };
 
   return (
     <div>
@@ -43,6 +57,7 @@ const App = () => {
       <p>Votes: {voteCount[selected]}</p>
       <button onClick={handleNextButtonClick}>Next anecdote...</button>
       <button onClick={handleUpvoteButtonClick}>Like!</button>
+      <MostVotedAnecdote anecdotes={anecdotes} votes={voteCount} />
     </div>
   );
 };
