@@ -13,20 +13,36 @@ const App = () => {
     'The only way to go fast, is to go well.'
   ];
 
-  const [selected, setSelected] = useState(0);
+  
 
-  // Callback to handle button clicks
+  // State for current index of anecdotes
+  const [selected, setSelected] = useState(0);
+  
+  // State for vote count structure
+  const votes = Array(anecdotes.length).fill(0);
+  const [voteCount, setVoteCount] = useState(votes);
+
+  // Callback to handle next anecdote button clicks
   // Selects a random anecdote
-  const handleClick = () => {
+  const handleNextButtonClick = () => {
     const i = Math.floor(Math.random() * anecdotes.length);
     setSelected(i);
+  }
+
+  // Callback to handle upvote button clicks
+  const handleUpvoteButtonClick = () => {
+    const newVotes = [...voteCount];
+    newVotes[selected] += 1;
+    setVoteCount(newVotes);
   }
 
   return (
     <div>
       <h1>Anecdote of the day...</h1>
       <p>{anecdotes[selected]}</p>
-      <button onClick={handleClick}>next anecdote</button>
+      <p>Votes: {voteCount[selected]}</p>
+      <button onClick={handleNextButtonClick}>Next anecdote...</button>
+      <button onClick={handleUpvoteButtonClick}>Like!</button>
     </div>
   );
 };
